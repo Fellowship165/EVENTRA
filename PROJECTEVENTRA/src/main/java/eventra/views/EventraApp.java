@@ -409,7 +409,7 @@ final class MainWindow extends JFrame {
             JPanel c = whiteCard(); c.setLayout(new BoxLayout(c, BoxLayout.Y_AXIS));
             JLabel name = new JLabel(d); name.setFont(new Font("SansSerif", Font.BOLD, 15)); name.setForeground(Palette.TEXT);
             JLabel stats = new JLabel("0 dari 0 tugas selesai"); stats.setFont(new Font("SansSerif", Font.PLAIN, 11)); stats.setForeground(Palette.MUTED);
-            JProgressBar bar = new JProgressBar(0, 100); bar.setForeground(Palette.TEAL); bar.setBackground(new Color(235, 239, 243));
+            JProgressBar bar = new JProgressBar(0, 100); bar.setForeground(divisionColor(d)); bar.setBackground(new Color(235, 239, 243));
             bar.setBorderPainted(false); bar.setMaximumSize(new Dimension(Integer.MAX_VALUE, 9));
             c.add(name); c.add(Box.createVerticalStrut(9)); c.add(stats); c.add(Box.createVerticalStrut(14)); c.add(bar);
             c.putClientProperty("division", d); c.putClientProperty("stats", stats); c.putClientProperty("bar", bar);
@@ -419,7 +419,7 @@ final class MainWindow extends JFrame {
         return panel;
     }
 
-    private JPanel pagePanel() {
+    private Color divisionColor(String division) {\n        // Switch statement assigns a distinct accent to each committee division.\n        switch (division) {\n            case "Acara": return Palette.BLUE;\n            case "Publikasi": return new Color(151, 111, 190);\n            case "Logistik": return Palette.ORANGE;\n            case "Keuangan": return Palette.TEAL;\n            case "Dokumentasi": return new Color(201, 113, 125);\n            default: return Palette.MUTED;\n        }\n    }\n\n    private JPanel pagePanel() {
         JPanel p = new JPanel(new BorderLayout());
         p.setBackground(Palette.BG); p.setBorder(new EmptyBorder(28, 30, 28, 30));
         return p;
