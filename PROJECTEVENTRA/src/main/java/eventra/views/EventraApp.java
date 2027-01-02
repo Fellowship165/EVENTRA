@@ -178,7 +178,7 @@ final class TaskRepository {
     void save(List<EventTask> tasks) {
         List<String> lines = new ArrayList<>();
         for (EventTask t : tasks) {
-            lines.add(encode(t.title) + "\\t" + encode(t.division) + "\\t" + encode(t.person) + "\\t" + encode(t.deadline) + "\\t" + t.completed);
+            lines.add(encode(t.title) + "\t" + encode(t.division) + "\t" + encode(t.person) + "\t" + encode(t.deadline) + "\t" + t.completed);
         }
         try { Files.write(file, lines, StandardCharsets.UTF_8); }
         catch (IOException ex) {
