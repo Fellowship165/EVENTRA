@@ -536,8 +536,8 @@ final class MainWindow extends JFrame {
                     String cardLabel = "";
                     for (Component x : p.getComponents()) if (x instanceof JLabel l && l != label) cardLabel += l.getText() + " ";
                     if (cardLabel.contains("TOTAL")) label.setText(String.valueOf(total));
+                    else if (cardLabel.contains("BELUM")) label.setText(String.valueOf(pending));
                     else if (cardLabel.contains("SELESAI")) label.setText(String.valueOf(done));
-                    else label.setText(String.valueOf(pending));
                 }
                 if (p.getName() != null && p.getName().equals("recentList")) updateRecent(p);
                 findMetricValues(p, total, done, pending, percent);
